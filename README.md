@@ -96,3 +96,5 @@ Attention is precious, and shame is a terrible teacher. Gentle Focus treats you 
 ## 📄 License
 
 [MIT](./LICENSE) — free to use, learn from, and build on.
+
+Built by [Praneeth Gandi](https://github.com/gandipraneeth).
