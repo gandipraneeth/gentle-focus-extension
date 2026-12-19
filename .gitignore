@@ -1,0 +1,15 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Node (tests only — the extension itself has no dependencies)
+node_modules/
+npm-debug.log*
+
+# Packaging
+*.zip
+*.crx
+dist/

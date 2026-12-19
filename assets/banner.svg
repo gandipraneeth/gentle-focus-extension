@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="Gentle Focus — a kind website time coach for Chrome">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1026"/>
+      <stop offset="0.55" stop-color="#1E2A6E"/>
+      <stop offset="1" stop-color="#0F766E"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#2DD4BF"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#67E8F9" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#67E8F9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="360" fill="url(#bg)"/>
+  <ellipse cx="980" cy="180" rx="300" ry="220" fill="url(#glow)"/>
+  <g fill="#E0E7FF">
+    <circle cx="120" cy="70" r="2" opacity="0.8"/><circle cx="330" cy="50" r="1.6" opacity="0.6"/>
+    <circle cx="560" cy="90" r="2" opacity="0.7"/><circle cx="760" cy="60" r="1.5" opacity="0.55"/>
+    <circle cx="90" cy="300" r="1.6" opacity="0.5"/><circle cx="660" cy="310" r="1.8" opacity="0.5"/>
+  </g>
+  <!-- compass mark -->
+  <g transform="translate(965,180)">
+    <circle r="105" fill="none" stroke="#E0E7FF" stroke-width="6" opacity="0.9"/>
+    <circle r="122" fill="none" stroke="#22D3EE" stroke-width="2" stroke-dasharray="3 8" opacity="0.6"/>
+    <polygon points="0,-78 28,0 0,78 -28,0" fill="#22D3EE"/>
+    <polygon points="-78,0 0,-28 78,0 0,28" fill="#E0E7FF" opacity="0.85"/>
+    <circle r="16" fill="#0B1026"/><circle r="8" fill="#F8FAFC"/>
+  </g>
+  <g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="80" y="128" font-size="20" font-weight="600" letter-spacing="5" fill="#67E8F9">CHROME EXTENSION · MANIFEST V3</text>
+    <text x="76" y="208" font-size="88" font-weight="800" fill="#F8FAFC">Gentle Focus</text>
+    <rect x="82" y="230" width="290" height="5" rx="2.5" fill="url(#accent)"/>
+    <text x="80" y="276" font-size="27" font-weight="500" fill="#C7D2FE">A kind website time coach for Chrome</text>
+    <text x="80" y="310" font-size="18" fill="#A5B4FC">Gentle nudges instead of hard blocking. 100% local, no tracking.</text>
+  </g>
+</svg>

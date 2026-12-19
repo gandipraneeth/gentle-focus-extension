@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gentle Focus</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="logo" aria-hidden="true">🧭</div>
+    <div>
+      <h1>Gentle Focus</h1>
+      <p class="tagline">A kind website time coach</p>
+    </div>
+    <label class="pause" title="Pause tracking and nudges">
+      <span>Pause</span>
+      <input type="checkbox" id="paused" />
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+  </header>
+
+  <section class="summary">
+    <div class="stat">
+      <div class="num" id="watchlist-total">0m</div>
+      <div class="label">on watchlist today</div>
+    </div>
+    <div class="stat">
+      <div class="num" id="site-count">0</div>
+      <div class="label">sites visited today</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Today's top sites</h2>
+    <ul id="top-sites" class="sites"></ul>
+    <p id="empty-state" class="muted">Nothing tracked yet today. Browse a little and check back.</p>
+  </section>
+
+  <section>
+    <h2>Gentle nudge after</h2>
+    <div class="row">
+      <input type="number" id="threshold" min="1" max="240" step="1" aria-label="Threshold in minutes" />
+      <span class="muted">minutes on a watchlist site</span>
+      <button id="save-threshold" class="primary">Save</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Watchlist</h2>
+    <ul id="watchlist" class="watchlist"></ul>
+    <div class="row">
+      <input type="text" id="new-domain" placeholder="example.com" aria-label="Add a domain" />
+      <button id="add-domain" class="primary">Add</button>
+    </div>
+    <p class="muted small">Nudges only appear on these sites. Everything else is just counted.</p>
+  </section>
+
+  <footer>
+    <p>🔒 100% local — your browsing time never leaves this device.</p>
+  </footer>
+
+  <script src="lib/time.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
