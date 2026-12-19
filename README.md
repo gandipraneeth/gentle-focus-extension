@@ -34,7 +34,7 @@ You always choose: **Keep going** (snooze 10 minutes), **Take a breath** (a shor
 
 ## 🚀 Install (developer mode)
 
-Gentle Focus is not on the Chrome Web Store yet, so load it unpacked:
+Gentle Focus has been submitted to the Chrome Web Store and is pending review. Until it is approved, load it unpacked:
 
 1. Clone or download this repository
 2. Open `chrome://extensions` in Chrome
@@ -83,8 +83,12 @@ gentle-focus-extension/
 ├── content.js         # Shadow-DOM nudge + breathing overlay (never breaks page layout)
 ├── popup.html/.css/.js# Today's stats, threshold, watchlist editor, pause toggle
 ├── lib/time.js        # Pure, tested helpers (domains, durations, thresholds)
-├── test/time.test.js  # Node test suite for lib/time.js
+├── test/              # Node tests: time helpers + service-worker restart simulation
+├── scripts/package.mjs# Validates, tests, and builds the store zip
+├── privacy.html       # Privacy policy (bundled; linked from the popup)
+├── PRIVACY.md         # Privacy policy, Markdown copy
 ├── icons/             # Extension icons (SVG source + generated PNGs)
+├── store/             # Chrome Web Store listing copy and promo assets
 └── assets/banner.svg  # README banner
 ```
 
@@ -95,6 +99,7 @@ No build step and no dependencies. Run the tests with Node:
 ```bash
 node --test
 node --check background.js && node --check content.js && node --check popup.js
+node scripts/package.mjs   # validate + build store/gentle-focus-<version>.zip
 ```
 
 ## 💡 Philosophy

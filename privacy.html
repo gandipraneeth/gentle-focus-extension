@@ -50,7 +50,7 @@
       <div class="mark" aria-hidden="true">🧭</div>
       <h1>Gentle Focus — Privacy Policy</h1>
       <p class="tagline">A kind website time coach for Chrome</p>
-      <p class="effective">Effective date: December 18, 2026</p>
+      <p class="effective">Effective date: December 19, 2026</p>
     </header>
 
     <p>
@@ -65,14 +65,15 @@
         <li><strong>No data leaves your device.</strong> Gentle Focus makes no network requests of any kind.</li>
         <li><strong>No accounts, no analytics, no ads, no tracking.</strong> There is no server, no sign-up, and no third-party code.</li>
         <li><strong>Only domain names and second counts are stored</strong> — never full URLs, page titles, or page content.</li>
-        <li><strong>Everything is deleted automatically every day</strong>, and uninstalling the extension removes all of its stored data.</li>
+        <li><strong>Your daily time totals are deleted automatically every day.</strong> Your settings (threshold, watchlist, pause state) stay until you change them, and uninstalling the extension removes all of its stored data.</li>
       </ul>
     </section>
 
     <h2>What data is stored, and where</h2>
     <p>
-      Gentle Focus stores data only in <code>chrome.storage.local</code>, which is storage on
-      your own computer managed by Chrome. The extension stores exactly two records:
+      Gentle Focus stores data only in Chrome's extension storage on your own computer.
+      It keeps two lasting records in <code>chrome.storage.local</code>, plus one temporary
+      record in <code>chrome.storage.session</code> that exists only while the browser is open:
     </p>
     <ul>
       <li>
@@ -90,6 +91,13 @@
         fragments of URLs are never saved), and
         <code>snoozes</code> (for each domain where you chose "keep going", the time until
         which nudges for that domain stay snoozed).
+      </li>
+      <li>
+        <strong>The current timing segment</strong> (<code>currentSegment</code>, in
+        <code>chrome.storage.session</code>): the tab number, domain name, and start time of
+        the visit being timed right now. This lets the extension keep counting correctly when
+        Chrome restarts its background worker. Session storage lives only in memory and is
+        cleared automatically when the browser closes.
       </li>
     </ul>
     <p>
@@ -115,7 +123,7 @@
 
     <h2>Permissions and why they are needed</h2>
     <ul>
-      <li><code>storage</code> — to save the two records described above in <code>chrome.storage.local</code> on your device.</li>
+      <li><code>storage</code> — to save the records described above in <code>chrome.storage.local</code> and <code>chrome.storage.session</code> on your device.</li>
       <li><code>tabs</code> — to read the active tab's URL so time can be attributed to the correct domain, to detect tab switches, and to close a tab only when you click "Close tab" in a nudge.</li>
       <li><code>alarms</code> — a once-a-minute timer that saves progress, performs the daily reset, and checks whether a nudge is due.</li>
       <li>Content script on <code>http://*/*</code> and <code>https://*/*</code> — to display the nudge overlay on web pages when your threshold is reached on a watchlisted site. The content script does not read page content; it only shows the overlay and reports your button choices ("Keep going", "Take a breath", "Close tab") to the extension.</li>

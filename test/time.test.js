@@ -81,6 +81,33 @@ test('isSnoozed respects the snooze window', () => {
   assert.equal(T.isSnoozed({}, 'x.com', now), false);
 });
 
+test('registrableDomain aggregates subdomains to their site', () => {
+  assert.equal(T.registrableDomain('m.youtube.com'), 'youtube.com');
+  assert.equal(T.registrableDomain('music.youtube.com'), 'youtube.com');
+  assert.equal(T.registrableDomain('youtube.com'), 'youtube.com');
+  assert.equal(T.registrableDomain('www.example.com'), 'example.com');
+  assert.equal(T.registrableDomain('news.example.co.uk'), 'example.co.uk');
+  assert.equal(T.registrableDomain('example.co.uk'), 'example.co.uk');
+  assert.equal(T.registrableDomain('localhost'), 'localhost');
+  assert.equal(T.registrableDomain('127.0.0.1'), '127.0.0.1');
+  assert.equal(T.registrableDomain(''), null);
+  assert.equal(T.registrableDomain(null), null);
+});
+
+test('normalizeDomainInput returns the registrable domain', () => {
+  assert.equal(T.normalizeDomainInput('m.youtube.com'), 'youtube.com');
+  assert.equal(T.normalizeDomainInput('https://music.youtube.com/'), 'youtube.com');
+});
+
+test('aggregateTotals folds subdomain keys and is pure', () => {
+  const before = { 'm.youtube.com': 100, 'youtube.com': 50, 'old.reddit.com': 30 };
+  const after = T.aggregateTotals(before);
+  assert.deepEqual(after, { 'youtube.com': 150, 'reddit.com': 30 });
+  assert.deepEqual(before, { 'm.youtube.com': 100, 'youtube.com': 50, 'old.reddit.com': 30 });
+  assert.deepEqual(T.aggregateTotals(null), {});
+  assert.deepEqual(T.aggregateTotals({ 'x.com': 'junk' }), { 'x.com': 0 });
+});
+
 test('defaults ship with a sensible watchlist', () => {
   assert.deepEqual(T.DEFAULT_SETTINGS.watchlist, [
     'youtube.com', 'instagram.com', 'x.com', 'reddit.com', 'tiktok.com'

@@ -21,7 +21,7 @@ A kind website time coach for Chrome — gentle nudges instead of hard blocking.
 
 ## Category
 
-- **Primary category:** Productivity
+- **Primary category:** Workflow & Planning
 
 ## Detailed description (plain text — paste as-is)
 
@@ -48,7 +48,7 @@ PRIVACY FIRST — 100% LOCAL
 
 • Everything stays on your device. Gentle Focus makes zero network requests: no servers, no analytics, no ads, no accounts.
 • Only per-domain time totals are stored (for example, "youtube.com: 22 minutes"), never full URLs, page titles, or page content.
-• Totals are deleted automatically at the end of each day, and uninstalling the extension removes everything it stored.
+• Daily time totals reset automatically each day (your settings stay until you change them), and uninstalling the extension removes everything it stored.
 
 Gentle Focus is free and open source (MIT license). Attention is precious, and shame is a terrible teacher — this extension treats you like an adult who occasionally drifts, and offers a gentle nudge instead of a locked door.
 
@@ -66,7 +66,7 @@ Gentle Focus has one purpose: to help users notice how much time they spend on w
 ### `storage`
 
 ```
-Gentle Focus stores two records in chrome.storage.local on the user's device: (1) settings — the nudge threshold in minutes, the user's watchlist of domains, and the pause on/off state; and (2) today's usage — per-domain active-tab time totals in seconds and per-domain nudge snooze times, keyed by the current date so totals reset daily. The storage permission is required to persist these records between browser sessions. No data is synced or transmitted; chrome.storage.local is used exclusively.
+Gentle Focus stores two records in chrome.storage.local on the user's device: (1) settings — the nudge threshold in minutes, the user's watchlist of domains, and the pause on/off state; and (2) today's usage — per-domain active-tab time totals in seconds and per-domain nudge snooze times, keyed by the current date so totals reset daily. It also keeps the in-progress timing segment (tab id, domain, start time) in chrome.storage.session so counting survives Manifest V3 service-worker restarts; session storage is memory-only and clears when the browser closes. The storage permission is required to persist these records. No data is synced or transmitted.
 ```
 
 ### `tabs`
@@ -106,22 +106,22 @@ Gentle Focus does not collect, transmit, or share any user data. All information
 
 ## Privacy policy URL
 
-- **Placeholder (use after enabling GitHub Pages on the repository):**
-  `https://gandipraneeth.github.io/gentle-focus-extension/privacy.html`
-- The policy source is `privacy.html` in the repository root (also included in the upload zip and linked from the extension popup). To activate the URL: in the GitHub repository, go to Settings → Pages → deploy from the `main` branch (root). The URL above then serves `privacy.html`.
+- **Live:** `https://gandipraneeth.github.io/gentle-focus-extension/privacy.html`
+  (GitHub Pages is enabled on the repository, deploying from `main`.)
+- The policy source is `privacy.html` in the repository root (also included in the upload zip and linked from the extension popup).
 - A human-readable Markdown copy is `PRIVACY.md` in the repository.
 
 ## URLs for the dashboard
 
 - **Homepage URL:** https://github.com/gandipraneeth/gentle-focus-extension
 - **Support URL:** https://github.com/gandipraneeth/gentle-focus-extension/issues
-- **Privacy policy URL:** https://gandipraneeth.github.io/gentle-focus-extension/privacy.html (activate GitHub Pages first — see above)
+- **Privacy policy URL:** https://gandipraneeth.github.io/gentle-focus-extension/privacy.html
 
 ## Assets in this folder
 
 | File | Size | Dashboard slot |
 | :--- | :--- | :--- |
-| `gentle-focus-1.0.0.zip` | — | Package upload (manifest.json at zip root) |
+| `gentle-focus-1.1.0.zip` | — | Package upload (manifest.json at zip root; built by `scripts/package.mjs`) |
 | `screenshot-1.png` | 1280×800 | Screenshot 1 — popup, today's stats view |
 | `screenshot-2.png` | 1280×800 | Screenshot 2 — gentle nudge overlay on a page |
 | `promo-tile-440x280.png` | 440×280 | Small promo tile |

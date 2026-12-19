@@ -13,3 +13,6 @@ npm-debug.log*
 *.zip
 *.crx
 dist/
+
+# Local compatibility-test screenshots (evidence, not source)
+compat/
