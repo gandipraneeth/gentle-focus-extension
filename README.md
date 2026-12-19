@@ -62,6 +62,8 @@ Gentle Focus asks for the minimum that makes the feature work:
 - Only per-domain *totals* are stored (e.g. `youtube.com: 1320s`), never full URLs, page titles, or page content
 - Totals reset every day; uninstalling removes everything
 
+Full details: see the [Privacy Policy](./PRIVACY.md) (also bundled in the extension as `privacy.html`, linked from the popup footer).
+
 ## 🗂️ Project structure
 
 ```

@@ -60,3 +60,6 @@ button.remove { padding: 3px 9px; border-radius: 999px; font-size: 12px; }
 .small { font-size: 11.5px; }
 footer { margin-top: 18px; border-top: 1px solid #26306b; padding-top: 10px; }
 footer p { margin: 0; font-size: 11.5px; color: #9aa7c7; text-align: center; }
+footer .privacy-link { margin-top: 4px; }
+footer a { color: #7dd3fc; text-decoration: none; }
+footer a:hover { text-decoration: underline; }

@@ -105,6 +105,14 @@
     });
   }
 
+  function escapeHtml(text) {
+    return String(text)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
   function showNudge(payload) {
     if (!payload || !payload.domain) return;
     const domain = payload.domain;
@@ -112,7 +120,7 @@
     const shadow = buildCard(
       '<div class="mark">🧭</div>' +
       '<h2>You\'ve been here a while</h2>' +
-      '<p>About <strong>' + minutes + ' minutes</strong> on <strong>' + domain + '</strong> today. ' +
+      '<p>About <strong>' + escapeHtml(minutes) + ' minutes</strong> on <strong>' + escapeHtml(domain) + '</strong> today. ' +
       'Still intentional? No judgment either way — you\'re in charge.</p>' +
       '<div class="row">' +
       '<button class="primary" id="gf-keep">Keep going</button>' +
