@@ -44,6 +44,16 @@ Gentle Focus is not on the Chrome Web Store yet, so load it unpacked:
 
 That's it. Browse a watchlisted site past your threshold and you'll meet your first gentle nudge.
 
+## 🌐 Browser support
+
+Gentle Focus is a Manifest V3 extension and runs in:
+
+- **Chromium family** — Chrome, Edge, Brave, Opera (and other Chromium browsers): load unpacked as above, or install from the Chrome Web Store listing once published.
+- **Firefox 121+** (desktop and Android): the manifest declares a Firefox add-on ID and a dual background setup (`service_worker` for Chromium, `scripts` event page for Firefox), so the same folder loads in Firefox. For a quick try, open `about:debugging` → *This Firefox* → *Load Temporary Add-on* and pick `manifest.json` (temporary installs are removed when Firefox closes). For a permanent install, the add-on must be signed through Mozilla's add-on distribution (AMO). Firefox may also ask you to grant site access for the nudge overlay under `about:addons` → Gentle Focus → *Permissions*.
+- **Safari** is not supported directly: Safari extensions must be converted and packaged with Xcode (Apple's `safari-web-extension-converter`), which is a separate build step this project does not ship.
+
+The popup and the in-page nudge are built for small screens and high zoom: layouts wrap instead of clipping, and buttons keep comfortable touch targets.
+
 ## 🔐 Permissions, explained
 
 Gentle Focus asks for the minimum that makes the feature work:

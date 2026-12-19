@@ -16,42 +16,62 @@
   let host = null;
   let breathTimer = null;
 
+  // Fully self-contained styles: nothing here depends on the host page.
+  // Sized for phones (360px wide, short landscape heights) and desktop:
+  // the veil scrolls if needed, the card never exceeds the viewport,
+  // and every button is a 44px+ touch target.
   const STYLES = `
     :host { all: initial; }
+    .veil, .veil * { box-sizing: border-box; }
     .veil {
       position: fixed; inset: 0; z-index: 2147483647;
       display: flex; align-items: center; justify-content: center;
+      padding: 16px; overflow-y: auto; overscroll-behavior: contain;
       background: rgba(11, 16, 38, 0.55);
+      -webkit-backdrop-filter: blur(3px);
       backdrop-filter: blur(3px);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     }
     .card {
-      width: min(420px, calc(100vw - 32px));
+      width: min(420px, 100%);
+      max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto; overscroll-behavior: contain;
       background: linear-gradient(160deg, #131a3e, #0b1026);
       color: #e6edf3; border: 1px solid #312e81; border-radius: 18px;
       padding: 26px 24px 20px; text-align: center;
       box-shadow: 0 24px 60px rgba(0,0,0,0.45);
     }
     .mark { font-size: 30px; line-height: 1; }
-    h2 { font-size: 20px; margin: 12px 0 8px; font-weight: 700; }
-    p { font-size: 14.5px; line-height: 1.55; color: #c7d2fe; margin: 0 0 18px; }
+    h2 { font-size: 20px; margin: 12px 0 8px; font-weight: 700; overflow-wrap: anywhere; }
+    p { font-size: 14.5px; line-height: 1.55; color: #c7d2fe; margin: 0 0 18px; overflow-wrap: anywhere; }
     .row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
     button {
       border: 1px solid #475569; background: #1e293b; color: #e2e8f0;
-      border-radius: 999px; padding: 9px 16px; font-size: 13.5px;
+      border-radius: 999px; padding: 10px 18px; font-size: 13.5px;
       font-weight: 600; cursor: pointer;
+      min-height: 44px; min-width: 44px; flex: 1 1 110px;
+      font-family: inherit;
     }
     button:hover { filter: brightness(1.15); }
+    button:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 2px; }
     button.primary { background: linear-gradient(90deg, #0d9488, #6366f1); border-color: transparent; color: #fff; }
     button.quiet { background: transparent; }
+    @media (max-width: 480px) {
+      .card { padding: 22px 18px 16px; }
+      button { flex: 1 1 100%; }
+    }
     .circle {
-      width: 110px; height: 110px; margin: 10px auto 14px; border-radius: 50%;
+      width: min(110px, 40vw); aspect-ratio: 1; margin: 10px auto 14px; border-radius: 50%;
       background: radial-gradient(circle, #a5f3fc 0%, #6366f1 55%, rgba(49,46,129,0) 72%);
       transition: transform 4s ease-in-out, opacity 4s ease-in-out;
       transform: scale(0.65); opacity: 0.75;
     }
     .circle.grow { transform: scale(1); opacity: 1; }
     .breath-label { font-size: 16px; font-weight: 600; color: #e0e7ff; min-height: 22px; }
+    @media (prefers-reduced-motion: reduce) {
+      .circle { transition: none; }
+    }
   `;
 
   function removeOverlay() {
@@ -132,6 +152,9 @@
       chrome.runtime.sendMessage({ type: 'snooze', domain, minutes: 10 });
       removeOverlay();
     });
+    // Land keyboard focus on the gentlest choice.
+    const keepButton = shadow.getElementById('gf-keep');
+    if (keepButton && keepButton.focus) keepButton.focus();
     shadow.getElementById('gf-breath').addEventListener('click', () => showBreathing(domain));
     shadow.getElementById('gf-close').addEventListener('click', () => {
       chrome.runtime.sendMessage({ type: 'close-tab' });

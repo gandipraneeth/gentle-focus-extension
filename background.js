@@ -8,7 +8,12 @@
  */
 'use strict';
 
-importScripts('lib/time.js');
+// Chromium runs this file as a service worker, where importScripts loads
+// the helpers. Firefox runs it as an event page (no importScripts) and
+// loads lib/time.js first via background.scripts in the manifest.
+if (typeof importScripts === 'function' && typeof self.GentleTime === 'undefined') {
+  importScripts('lib/time.js');
+}
 const T = self.GentleTime;
 
 const STORAGE_KEYS = ['settings', 'usage'];
