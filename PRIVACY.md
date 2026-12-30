@@ -62,4 +62,4 @@ https://github.com/gandipraneeth/gentle-focus-extension/issues
 
 ## Disclaimer
 
-Gentle Focus is a general-purpose time-awareness tool, not a medical or mental-health product. See the [Disclaimer](./DISCLAIMER.md), also live at https://gandipraneeth.github.io/gentle-focus-extension/disclaimer.html
+Gentle Focus is a general-purpose time-awareness tool, not a medical or mental-health product. See the [Disclaimer](./DISCLAIMER.md), also live at https://venniverse.com/gentle-focus/disclaimer.html

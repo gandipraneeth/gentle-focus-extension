@@ -26,7 +26,7 @@ Gentle Focus is provided as-is, without warranty of any kind, under the [MIT Lic
 
 ## Privacy
 
-Gentle Focus stores only domain names and second counts on your own device and makes no network requests. Full details are in the [Privacy Policy](./PRIVACY.md), also live at https://gandipraneeth.github.io/gentle-focus-extension/privacy.html
+Gentle Focus stores only domain names and second counts on your own device and makes no network requests. Full details are in the [Privacy Policy](./PRIVACY.md), also live at https://venniverse.com/gentle-focus/privacy.html
 
 ## Contact
 

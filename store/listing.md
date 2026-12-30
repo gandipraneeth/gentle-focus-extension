@@ -50,7 +50,7 @@ PRIVACY FIRST — 100% LOCAL
 • Only per-domain time totals are stored (for example, "youtube.com: 22 minutes"), never full URLs, page titles, or page content.
 • Daily time totals reset automatically each day (your settings stay until you change them), and uninstalling the extension removes everything it stored.
 
-Gentle Focus is free and open source (MIT license). Attention is precious, and shame is a terrible teacher — this extension treats you like an adult who occasionally drifts, and offers a gentle nudge instead of a locked door.
+Gentle Focus is free. Attention is precious, and shame is a terrible teacher — this extension treats you like an adult who occasionally drifts, and offers a gentle nudge instead of a locked door.
 
 Less noise. More intention.
 ```
@@ -106,16 +106,16 @@ Gentle Focus does not collect, transmit, or share any user data. All information
 
 ## Privacy policy URL
 
-- **Live:** `https://gandipraneeth.github.io/gentle-focus-extension/privacy.html`
-  (GitHub Pages is enabled on the repository, deploying from `main`.)
+- **Live:** `https://venniverse.com/gentle-focus/privacy.html`
+  (Public Venniverse page; code repository is private.)
 - The policy source is `privacy.html` in the repository root (also included in the upload zip and linked from the extension popup).
 - A human-readable Markdown copy is `PRIVACY.md` in the repository.
 
 ## URLs for the dashboard
 
-- **Homepage URL:** https://github.com/gandipraneeth/gentle-focus-extension
-- **Support URL:** https://github.com/gandipraneeth/gentle-focus-extension/issues
-- **Privacy policy URL:** https://gandipraneeth.github.io/gentle-focus-extension/privacy.html
+- **Homepage URL:** https://venniverse.com/gentle-focus/
+- **Support URL:** https://venniverse.com/gentle-focus/
+- **Privacy policy URL:** https://venniverse.com/gentle-focus/privacy.html
 
 ## Assets in this folder
 

@@ -76,7 +76,7 @@ Gentle Focus asks for the minimum that makes the feature work:
 - Only per-domain *totals* are stored (e.g. `youtube.com: 1320s`), never full URLs, page titles, or page content
 - Totals reset every day; uninstalling removes everything
 
-Full details: see the [Privacy Policy](./PRIVACY.md) — also live at [gandipraneeth.github.io/gentle-focus-extension/privacy.html](https://gandipraneeth.github.io/gentle-focus-extension/privacy.html) and bundled in the extension as `privacy.html`, linked from the popup footer.
+Full details: see the [Privacy Policy](./PRIVACY.md) — also live at [venniverse.com/gentle-focus/privacy.html](https://venniverse.com/gentle-focus/privacy.html) and bundled in the extension as `privacy.html`, linked from the popup footer.
 
 ## ⚠️ Disclaimer
 
@@ -84,7 +84,7 @@ Gentle Focus is a simple, general-purpose time-awareness tool. It is not a medic
 
 Time totals are a helpful guide, not an exact record: they count only the active tab in the focused window and can differ from other timers. Do not rely on Gentle Focus for work, study, safety, or any deadline where an exact time record matters. If the breathing break ever makes you feel dizzy or uncomfortable, stop and breathe normally.
 
-Gentle Focus is provided as-is, without warranty, under the [MIT License](./LICENSE). Full text: [Disclaimer](./DISCLAIMER.md), also live at [gandipraneeth.github.io/gentle-focus-extension/disclaimer.html](https://gandipraneeth.github.io/gentle-focus-extension/disclaimer.html).
+Gentle Focus is provided as-is, without warranty, under the [MIT License](./LICENSE). Full text: [Disclaimer](./DISCLAIMER.md), also live at [venniverse.com/gentle-focus/disclaimer.html](https://venniverse.com/gentle-focus/disclaimer.html).
 
 ## 🗂️ Project structure
 
