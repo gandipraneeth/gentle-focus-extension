@@ -59,3 +59,7 @@ If a future version of Gentle Focus changes what data it stores or how it handle
 Questions about this policy or about Gentle Focus can be raised as an issue in the project's GitHub repository:
 
 https://github.com/gandipraneeth/gentle-focus-extension/issues
+
+## Disclaimer
+
+Gentle Focus is a general-purpose time-awareness tool, not a medical or mental-health product. See the [Disclaimer](./DISCLAIMER.md), also live at https://gandipraneeth.github.io/gentle-focus-extension/disclaimer.html

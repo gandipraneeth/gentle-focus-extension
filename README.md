@@ -14,6 +14,8 @@
 
 </div>
 
+![Gentle Focus preview — popup and gentle nudge](./assets/preview.png)
+
 ---
 
 Most focus tools punish you: hard blocks, guilt timers, locked tabs. **Gentle Focus coaches instead.** It quietly notices how long you've been on sites *you* chose to watch, and after your threshold it asks one calm question:
@@ -32,9 +34,13 @@ You always choose: **Keep going** (snooze 10 minutes), **Take a breath** (a shor
 - 🌙 **Fresh start daily** — totals reset automatically at midnight, local time
 - 🔒 **100% local** — no accounts, no analytics, no network requests of any kind
 
-## 🚀 Install (developer mode)
+## 🚀 Install
 
-Gentle Focus has been submitted to the Chrome Web Store and is pending review. Until it is approved, load it unpacked:
+**Live on the Chrome Web Store:** [Get Gentle Focus](https://chromewebstore.google.com/detail/gentle-focus/nacnganalmebnpgkgkhlabomnmgclefg) — click **Add to Chrome**, pin it to your toolbar, then click it to set your threshold and watchlist.
+
+That's it. Browse a watchlisted site past your threshold and you'll meet your first gentle nudge.
+
+### Run from source (developer mode)
 
 1. Clone or download this repository
 2. Open `chrome://extensions` in Chrome
@@ -42,13 +48,11 @@ Gentle Focus has been submitted to the Chrome Web Store and is pending review. U
 4. Click **Load unpacked** and select this folder
 5. Pin **Gentle Focus** to your toolbar and click it to set your threshold and watchlist
 
-That's it. Browse a watchlisted site past your threshold and you'll meet your first gentle nudge.
-
 ## 🌐 Browser support
 
 Gentle Focus is a Manifest V3 extension and runs in:
 
-- **Chromium family** — Chrome, Edge, Brave, Opera (and other Chromium browsers): load unpacked as above, or install from the Chrome Web Store listing once published.
+- **Chromium family** — Chrome, Edge, Brave, Opera (and other Chromium browsers): install from the [Chrome Web Store](https://chromewebstore.google.com/detail/gentle-focus/nacnganalmebnpgkgkhlabomnmgclefg), or load unpacked from source as above.
 - **Firefox 121+** (desktop and Android): the manifest declares a Firefox add-on ID and a dual background setup (`service_worker` for Chromium, `scripts` event page for Firefox), so the same folder loads in Firefox. For a quick try, open `about:debugging` → *This Firefox* → *Load Temporary Add-on* and pick `manifest.json` (temporary installs are removed when Firefox closes). For a permanent install, the add-on must be signed through Mozilla's add-on distribution (AMO). Firefox may also ask you to grant site access for the nudge overlay under `about:addons` → Gentle Focus → *Permissions*.
 - **Safari** is not supported directly: Safari extensions must be converted and packaged with Xcode (Apple's `safari-web-extension-converter`), which is a separate build step this project does not ship.
 
@@ -72,7 +76,15 @@ Gentle Focus asks for the minimum that makes the feature work:
 - Only per-domain *totals* are stored (e.g. `youtube.com: 1320s`), never full URLs, page titles, or page content
 - Totals reset every day; uninstalling removes everything
 
-Full details: see the [Privacy Policy](./PRIVACY.md) (also bundled in the extension as `privacy.html`, linked from the popup footer).
+Full details: see the [Privacy Policy](./PRIVACY.md) — also live at [gandipraneeth.github.io/gentle-focus-extension/privacy.html](https://gandipraneeth.github.io/gentle-focus-extension/privacy.html) and bundled in the extension as `privacy.html`, linked from the popup footer.
+
+## ⚠️ Disclaimer
+
+Gentle Focus is a simple, general-purpose time-awareness tool. It is not a medical, mental-health, therapy, or treatment product, and it does not diagnose, treat, or prevent any condition. It makes no promise that your focus, productivity, habits, or wellbeing will improve — the nudges are only a reminder, and every choice (keep going, take a breath, or close the tab) stays yours.
+
+Time totals are a helpful guide, not an exact record: they count only the active tab in the focused window and can differ from other timers. Do not rely on Gentle Focus for work, study, safety, or any deadline where an exact time record matters. If the breathing break ever makes you feel dizzy or uncomfortable, stop and breathe normally.
+
+Gentle Focus is provided as-is, without warranty, under the [MIT License](./LICENSE). Full text: [Disclaimer](./DISCLAIMER.md), also live at [gandipraneeth.github.io/gentle-focus-extension/disclaimer.html](https://gandipraneeth.github.io/gentle-focus-extension/disclaimer.html).
 
 ## 🗂️ Project structure
 
@@ -87,6 +99,8 @@ gentle-focus-extension/
 ├── scripts/package.mjs# Validates, tests, and builds the store zip
 ├── privacy.html       # Privacy policy (bundled; linked from the popup)
 ├── PRIVACY.md         # Privacy policy, Markdown copy
+├── disclaimer.html    # Disclaimer page
+├── DISCLAIMER.md      # Disclaimer, Markdown copy
 ├── icons/             # Extension icons (SVG source + generated PNGs)
 ├── store/             # Chrome Web Store listing copy and promo assets
 └── assets/banner.svg  # README banner
